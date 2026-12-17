@@ -3559,21 +3559,21 @@
           <div class="map-view-toggle" role="tablist" aria-label="Map view mode">
             <button
               type="button"
-              id="btnMapView2d"
+              id="btnMapViewStreet"
               class="map-toggle-btn active"
               role="tab"
               aria-selected="true"
-              onclick="switchCompanyMapView('map')">
-              <span class="trans" data-vi="🗺️ Bản Đồ" data-en="🗺️ Map View">🗺️ Bản Đồ</span>
+              onclick="switchCompanyMapView('street')">
+              <span class="trans" data-vi="📸 Đường Phố 360°" data-en="📸 360° Street View">📸 Đường Phố 360°</span>
             </button>
             <button
               type="button"
-              id="btnMapViewStreet"
+              id="btnMapView2d"
               class="map-toggle-btn"
               role="tab"
               aria-selected="false"
-              onclick="switchCompanyMapView('street')">
-              <span class="trans" data-vi="📸 Đường Phố 360°" data-en="📸 360° Street View">📸 Đường Phố 360°</span>
+              onclick="switchCompanyMapView('map')">
+              <span class="trans" data-vi="🗺️ Bản Đồ 2D" data-en="🗺️ 2D Map">🗺️ Bản Đồ 2D</span>
             </button>
           </div>
           <a
@@ -3586,19 +3586,19 @@
         </div>
         <div class="map-frame-wrap">
           <iframe
-            id="companyMapFrame"
+            id="companyStreetViewFrame"
             class="active"
-            title="Điện Mặt Trời Xanh Location Map"
-            src="https://maps.google.com/maps?q=13.7645283,109.1968738&t=&z=17&ie=UTF8&iwloc=&output=embed"
+            title="Điện Mặt Trời Xanh 360° Street View"
+            src="https://www.google.com/maps/embed?pb=!4v1734400000000!6m8!1m7!1sdxKFSh9zPFe8muOwhhKaew!2m2!1d13.7645283!2d109.1968738!3f282.71615065821726!4f23.957212681571406!5f0.7820865974627469"
+            allow="accelerometer; gyroscope; fullscreen"
             allowfullscreen=""
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade">
           </iframe>
           <iframe
-            id="companyStreetViewFrame"
-            title="Điện Mặt Trời Xanh 360° Street View"
-            data-src="https://www.google.com/maps/embed?pb=!4v1734400000000!6m8!1m7!1sdxKFSh9zPFe8muOwhhKaew!2m2!1d13.7645283!2d109.1968738!3f282.71615065821726!4f23.957212681571406!5f0.7820865974627469"
-            allow="accelerometer; gyroscope; fullscreen"
+            id="companyMapFrame"
+            title="Điện Mặt Trời Xanh Location Map"
+            data-src="https://maps.google.com/maps?q=13.7645283,109.1968738&t=&z=17&ie=UTF8&iwloc=&output=embed"
             allowfullscreen=""
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade">
@@ -4256,6 +4256,9 @@
         btnStreet.classList.add('active');
         btnStreet.setAttribute('aria-selected', 'true');
       } else {
+        if (!mapFrame.getAttribute('src') && mapFrame.dataset.src) {
+          mapFrame.setAttribute('src', mapFrame.dataset.src);
+        }
         streetFrame.classList.remove('active');
         mapFrame.classList.add('active');
         btnStreet.classList.remove('active');
