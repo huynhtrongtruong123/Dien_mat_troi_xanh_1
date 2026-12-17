@@ -1143,18 +1143,97 @@
 
     .map-container {
       flex: 1.2;
-      min-height: 380px;
+      min-height: 420px;
       border-radius: 12px;
       overflow: hidden;
       box-shadow: var(--shadow-md);
       border: 1px solid var(--border-color);
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .map-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 12px;
+      background: var(--light-bg);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .map-view-toggle {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 8px;
+      gap: 3px;
+    }
+
+    .map-toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .map-toggle-btn:hover {
+      color: var(--dark-bg);
+    }
+
+    .map-toggle-btn.active {
+      background: #ffffff;
+      color: var(--secondary-color);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .map-open-link {
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      color: var(--secondary-color);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .map-open-link:hover {
+      background: rgba(39, 174, 96, 0.1);
+      color: var(--secondary-hover);
+    }
+
+    .map-frame-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 365px;
+      width: 100%;
     }
 
     .map-container iframe {
       width: 100%;
       height: 100%;
-      min-height: 380px;
+      min-height: 365px;
       border: 0;
+      display: none;
+    }
+
+    .map-container iframe.active {
+      display: block;
     }
 
     /* Document CTA Button in Company Introduction */
@@ -3476,13 +3555,55 @@
       </div>
 
       <div class="map-container">
-        <iframe 
-          title="Điện Mặt Trời Xanh Location Map"
-          src="https://maps.google.com/maps?q=%C4%90i%E1%BB%87n+M%E1%BA%B7t+Tr%E1%BB%9Di+Xanh,+T%E1%BB%95+47+khu+ph%E1%BB%91+30,+Quy+Nh%C6%A1n+Nam,+Gia+Lai&t=&z=15&ie=UTF8&iwloc=&output=embed" 
-          allowfullscreen="" 
-          loading="lazy" 
-          referrerpolicy="no-referrer-when-downgrade">
-        </iframe>
+        <div class="map-toolbar">
+          <div class="map-view-toggle" role="tablist" aria-label="Map view mode">
+            <button
+              type="button"
+              id="btnMapView2d"
+              class="map-toggle-btn active"
+              role="tab"
+              aria-selected="true"
+              onclick="switchCompanyMapView('map')">
+              <span class="trans" data-vi="🗺️ Bản Đồ" data-en="🗺️ Map View">🗺️ Bản Đồ</span>
+            </button>
+            <button
+              type="button"
+              id="btnMapViewStreet"
+              class="map-toggle-btn"
+              role="tab"
+              aria-selected="false"
+              onclick="switchCompanyMapView('street')">
+              <span class="trans" data-vi="📸 Đường Phố 360°" data-en="📸 360° Street View">📸 Đường Phố 360°</span>
+            </button>
+          </div>
+          <a
+            class="map-open-link trans"
+            href="https://www.google.com/maps/@13.7645283,109.1968738,9a,75y,282.72h,113.96t/data=!3m7!1e1!3m5!1sdxKFSh9zPFe8muOwhhKaew!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-23.957212681571406%26panoid%3DdxKFSh9zPFe8muOwhhKaew%26yaw%3D282.71615065821726!7i16384!8i8192?entry=ttu"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-vi="↗ Mở Google Maps"
+            data-en="↗ Open in Google Maps">↗ Mở Google Maps</a>
+        </div>
+        <div class="map-frame-wrap">
+          <iframe
+            id="companyMapFrame"
+            class="active"
+            title="Điện Mặt Trời Xanh Location Map"
+            src="https://maps.google.com/maps?q=13.7645283,109.1968738&t=&z=17&ie=UTF8&iwloc=&output=embed"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <iframe
+            id="companyStreetViewFrame"
+            title="Điện Mặt Trời Xanh 360° Street View"
+            data-src="https://www.google.com/maps/embed?pb=!4v1734400000000!6m8!1m7!1sdxKFSh9zPFe8muOwhhKaew!2m2!1d13.7645283!2d109.1968738!3f282.71615065821726!4f23.957212681571406!5f0.7820865974627469"
+            allow="accelerometer; gyroscope; fullscreen"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
       </div>
     </div>
 
@@ -4115,6 +4236,33 @@
       formatted = formatted.replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color:#2563eb;font-weight:600;text-decoration:underline;">$1</a>');
       formatted = formatted.replace(/\n/g, '<br>');
       return formatted;
+    }
+
+    function switchCompanyMapView(mode) {
+      const mapFrame = document.getElementById('companyMapFrame');
+      const streetFrame = document.getElementById('companyStreetViewFrame');
+      const btnMap = document.getElementById('btnMapView2d');
+      const btnStreet = document.getElementById('btnMapViewStreet');
+      if (!mapFrame || !streetFrame || !btnMap || !btnStreet) return;
+
+      if (mode === 'street') {
+        if (!streetFrame.getAttribute('src') && streetFrame.dataset.src) {
+          streetFrame.setAttribute('src', streetFrame.dataset.src);
+        }
+        mapFrame.classList.remove('active');
+        streetFrame.classList.add('active');
+        btnMap.classList.remove('active');
+        btnMap.setAttribute('aria-selected', 'false');
+        btnStreet.classList.add('active');
+        btnStreet.setAttribute('aria-selected', 'true');
+      } else {
+        streetFrame.classList.remove('active');
+        mapFrame.classList.add('active');
+        btnStreet.classList.remove('active');
+        btnStreet.setAttribute('aria-selected', 'false');
+        btnMap.classList.add('active');
+        btnMap.setAttribute('aria-selected', 'true');
+      }
     }
   </script>
 </body>
